@@ -30,6 +30,12 @@
     @if (message(); as text) {
       <p id="login-message" class="message" role="alert">{{ text }}</p>
     }
-    <button type="submit" class="primary-btn lifted" [disabled]="!password()">Zu den Fotos</button>
+    <button type="submit" class="primary-btn lifted" [disabled]="!password() || busy()" [attr.aria-busy]="busy()">
+      @if (busy()) {
+        <span class="spinner small" role="status" aria-label="Fotos werden geladen"></span>
+      } @else {
+        Zu den Fotos
+      }
+    </button>
   </form>
 </section>

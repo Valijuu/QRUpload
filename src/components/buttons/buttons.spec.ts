@@ -28,4 +28,21 @@ describe('Buttons', () => {
 
     expect(navigate).toHaveBeenCalledWith(['/galerie']);
   });
+
+  it('zeigt einen Ladekreis, solange die Navigation zur Galerie läuft', async () => {
+    const router = TestBed.inject(Router);
+    let finish!: (ok: boolean) => void;
+    vi.spyOn(router, 'navigate').mockReturnValue(new Promise<boolean>((resolve) => (finish = resolve)));
+    const host = fixture.nativeElement as HTMLElement;
+
+    host.querySelector('button')!.click();
+    await fixture.whenStable();
+    expect(host.querySelector('.spinner')).not.toBeNull();
+
+    finish(true);
+    await new Promise((resolve) => setTimeout(resolve));
+    await fixture.whenStable();
+    expect(host.querySelector('.spinner')).toBeNull();
+    expect(host.querySelector('button')!.textContent?.trim()).toBe('Zu den Fotos');
+  });
 });

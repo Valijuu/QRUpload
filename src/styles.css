@@ -77,3 +77,33 @@ body {
   opacity: 0.6;
   cursor: default;
 }
+
+/* Ladekreis (gleiche Optik wie der Startbildschirm in index.html) */
+.spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 4px solid rgba(127, 157, 140, 0.25);
+  border-top-color: var(--color-text);
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+/* Kleine Variante im Button, in der Schriftfarbe des Buttons */
+.spinner.small {
+  width: 18px;
+  height: 18px;
+  border-width: 3px;
+  border-color: rgba(255, 255, 255, 0.4);
+  border-top-color: var(--color-on-accent);
+  vertical-align: middle;
+}
+
+@keyframes spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}

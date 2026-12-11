@@ -12,6 +12,8 @@ All notable user-visible changes to this project. Format based on [Keep a Change
 - Photo gallery with square tiles (2 columns on phones up to 6 on desktop), a lightbox with swipe and keyboard navigation, and download of single originals.
 - Download of all photos as ZIP packages in original quality and in phone quality.
 
+- Loading spinner on the "Zu den Fotos" buttons and in the gallery while the server loads the photos.
+
 ### Fixed
 - "Zu den Fotos" opens the password page faster: the server is woken up already on the thank-you page.
 

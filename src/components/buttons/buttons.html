@@ -1,3 +1,9 @@
 <div class="button-group">
-  <button type="button" class="primary-btn lifted" (click)="openGallery()">{{ galleryButtonText }}</button>
+  <button type="button" class="primary-btn lifted" [attr.aria-busy]="busy()" (click)="openGallery()">
+    @if (busy()) {
+      <span class="spinner small" role="status" aria-label="Fotos werden geladen"></span>
+    } @else {
+      {{ galleryButtonText }}
+    }
+  </button>
 </div>

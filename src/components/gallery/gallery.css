@@ -22,6 +22,10 @@
   color: var(--color-text-muted);
 }
 
+.status p {
+  margin: 12px 0 0;
+}
+
 .status.error p {
   margin: 0 0 14px;
   color: var(--color-error);

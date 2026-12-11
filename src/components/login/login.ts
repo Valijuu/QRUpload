@@ -43,11 +43,13 @@ export class Login {
     this.busy.set(true);
     this.message.set(null);
     const result = await this.auth.login(this.password());
-    this.busy.set(false);
     if (result === 'ok') {
+      // busy bleibt an, bis die Navigation fertig ist: der Guard laedt die Fotoliste
       await this.router.navigate([GALLERY_URL]);
+      this.busy.set(false);
       return;
     }
+    this.busy.set(false);
     this.message.set(MESSAGES[result]);
     this.document.getElementById(PASSWORD_INPUT_ID)?.focus();
   }

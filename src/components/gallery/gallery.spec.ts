@@ -44,7 +44,7 @@ describe('Gallery', () => {
   });
 
   it('öffnet beim Antippen einer Kachel die Lightbox mit diesem Foto', async () => {
-    await create({ kind: 'ok', index: GALLERY_INDEX });
+    await create({ kind: 'ok', index: GALLERY_INDEX }, { kind: 'ok', index: GALLERY_INDEX });
 
     (element.querySelectorAll('.tile')[1] as HTMLElement).click();
     await fixture.whenStable();

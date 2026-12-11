@@ -9,7 +9,10 @@
 
   @switch (state()) {
     @case ('loading') {
-      <p class="status" aria-live="polite">Fotos werden geladen …</p>
+      <div class="status" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Fotos werden geladen …</p>
+      </div>
     }
     @case ('error') {
       <div class="status error" role="alert">
